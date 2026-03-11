@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO アプリ</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="header-left">
+        <h1 class="title">
+          <span class="title-check">&#10003;</span>
+          TODO
+        </h1>
+        <p class="subtitle" id="dateDisplay"></p>
+      </div>
+      <button class="theme-btn" id="themeBtn" title="テーマ切替">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </header>
+
+    <main class="main">
+      <!-- 追加フォーム -->
+      <div class="card add-card">
+        <form id="addForm">
+          <div class="input-row">
+            <input
+              type="text"
+              id="todoInput"
+              class="text-input"
+              placeholder="新しいタスクを入力..."
+              autocomplete="off"
+              maxlength="200"
+            />
+            <button type="submit" class="submit-btn" title="追加">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="options-row">
+            <div class="option-group">
+              <span class="option-label">優先度</span>
+              <div class="priority-buttons" id="priorityButtons">
+                <button type="button" class="priority-btn" data-priority="high">高</button>
+                <button type="button" class="priority-btn active" data-priority="normal">普通</button>
+                <button type="button" class="priority-btn" data-priority="low">低</button>
+              </div>
+            </div>
+            <div class="option-group">
+              <span class="option-label">期日</span>
+              <input type="date" id="dueDateInput" class="date-input" />
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- コントロール -->
+      <div class="controls-bar">
+        <div class="search-wrapper">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="タスクを検索..."
+          />
+          <button class="clear-search-btn" id="clearSearch" style="display:none;" title="クリア">&#10005;</button>
+        </div>
+
+        <div class="filter-group" id="filterGroup">
+          <button class="filter-btn active" data-filter="all">すべて</button>
+          <button class="filter-btn" data-filter="active">未完了</button>
+          <button class="filter-btn" data-filter="completed">完了済み</button>
+        </div>
+      </div>
+
+      <!-- 統計バー -->
+      <div class="stats-bar">
+        <span class="stats-text" id="statsText"></span>
+        <button class="clear-completed-btn" id="clearCompletedBtn" style="display:none;">
+          完了済みをすべて削除
+        </button>
+      </div>
+
+      <!-- TODOリスト -->
+      <div id="listContainer">
+        <ul class="todo-list" id="todoList"></ul>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <div class="empty-icon">📋</div>
+          <p class="empty-title">タスクがありません</p>
+          <p class="empty-sub">新しいタスクを追加してみましょう！</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 編集モーダル -->
+  <div class="modal-overlay" id="modalOverlay" style="display:none;" role="dialog" aria-modal="true">
+    <div class="modal card">
+      <h3 class="modal-title">タスクを編集</h3>
+      <input
+        type="text"
+        id="editInput"
+        class="text-input"
+        maxlength="200"
+      />
+      <div class="options-row">
+        <div class="option-group">
+          <span class="option-label">優先度</span>
+          <div class="priority-buttons" id="editPriorityButtons">
+            <button type="button" class="priority-btn" data-priority="high">高</button>
+            <button type="button" class="priority-btn active" data-priority="normal">普通</button>
+            <button type="button" class="priority-btn" data-priority="low">低</button>
+          </div>
+        </div>
+        <div class="option-group">
+          <span class="option-label">期日</span>
+          <input type="date" id="editDueDate" class="date-input" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelEdit">キャンセル</button>
+        <button class="btn-primary" id="saveEdit">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
